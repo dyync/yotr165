@@ -978,6 +978,10 @@ def vip_ver_change(vip_ver_currently_selected):
     return f'Complex Lines'
 
 
+def vip_settings_change(vip_settings_selected):
+    return f'{vip_settings_selected}'
+
+
 def vip_generate(input_path,req_model,req_vers):  
     
     try:
@@ -2998,6 +3002,10 @@ def create_app():
                     btn_vip_generate_bleistift = gr.Button("BLEISTIFT ERSTELLEN", variant="primary")
                     btn_vip_generate_point = gr.Button("POINT ERSTELLEN", variant="primary")
 
+                with gr.Row(visible=True) as row_vip_settings:
+                    vip_settings_dropdown=gr.Dropdown(defaults_frontend['vip_models'], label="Stil", info="Wähle einen Stil")
+                    vip_settings_text = gr.Textbox(value="",visible=True)
+                    
                 with gr.Row(visible=True) as row_vip_settings_oil:
                     with gr.Accordion("Oil", open=True):
                         vip_cv2_oil_pinsel = gr.Slider(3, 15, value=7, step=1, label="Pinselgröße")
@@ -3026,6 +3034,13 @@ def create_app():
             
             
             
+            
+            vip_settings_dropdown.change(
+                vip_settings_change,
+                vip_settings_dropdown,
+                vip_settings_text
+            )
+                        
             
             vip_ver.change(
                 vip_ver_change,

@@ -29,6 +29,12 @@
         "video_models": [
             "stabilityai/stable-video-diffusion-img2vid-xt"
         ],
+        "vip_models": [
+            "Ölgemalde",
+            "Aquarell",
+            "Bleistift",
+            "Pointillismus"
+        ],
         "vllm_supported_architectures": [
             "aquilaforcausallm",
             "aquilamodel",
